@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+         <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/owl.carousel.min.css">
+    <link rel="stylesheet" href="./css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="./css/all.min.css">
+     <link rel="stylesheet" href="./header-top-moving.css">
+</head>
+<body>
+       <header>
+        <div class="container-fluid p-0 header-container">
+            <div class="row col-xl-11 header-top py-lg-2 px-lg-2" >
+               <div class=" col-1 bar-menu justify-content-center align-items-center">
+                <i class="fa-solid fa-bars fa-xxl"></i>
+               </div>
+                <div class="col-lg-9  col-8  brand-logo">
+                    <div class="brand-img">
+                        <img src="./images/brand-logo.png" alt="">
+                    </div>
+                    <div class="search-input me-lg-5">
+                        <input type="text" placeholder="جستجو...">
+                        <img src="./images/magnifi.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-3  col-3 user-cart d-flex align-items-center">
+                    <div class="user">
+                        <div class="user-btn">
+                          <a href="#"><span>ورود/ثبت نام</span></a>
+                          <img src="./images/user.png" alt="">
+                        </div>
+                        
+                    </div>
+                    <div class="cart me-2">
+                        <img src="./images/cart.png" alt="" class="cart-img">
+                       
+    
+                    </div>
+                    
+                </div>
+            </div>
+            <div class=" header-down container-fluid p-0">
+                <div class="row">
+                  <div class="navs col-xl-11">
+                    <div class="nav-item equip" >
+                        <div class="equip-header">
+                            <a href="#">
+                                <span> تجهیزات و انشعابات</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="nav-item earth">
+                        <div class="earth-header">
+                            <a href="#">
+                                <span>تجهیزات ارتینگ و صاعقه گیر</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="nav-item air position-relative">
+                        <div class="air-header">
+                          <a href="#">
+                            <span>تجهیزات شبکه هوایی</span>
+                           </a>
+                        </div>
+                      
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات پست زمینی </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات برق صنعتی </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات ایمنی برق </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات جرثقیل </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات ماینر </span>
+                        </a>
+                    </div>
+                  
+                 
+                </div>
+                <div class=" search-res ">
+                  <div class="search-input">
+                    <input type="text" placeholder="جستجو...">
+                  </div>
+                </div>
+                <div class=" magnifi-res">
+                  <div>
+                    <img src="./images/magnifi.png" alt="">
+                  </div>
+                </div>
+
+               
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div style="height: 1000px; background-color: rgb(88, 90, 86);">
+
+        </div>
+    </main>
+
+
+     <script src="./js/jquery.min.js"></script>
+     <script>
+         //--------------------scrol-top-header-hidden----------------
+
+ $(document).ready(function() {
+    const headerMoving=()=>{
+     let lastScrollTop = 0;
+     let isHeaderVisible = true;
+     const $header = $('header');
+     const $mainHeader = $('.header-container');
+     const $downHeader = $('.header-down');
+     const $headerRow = $('.header-top');
+     const rowHeight = $headerRow.outerHeight();
+     const downHeaderHeight = $downHeader.outerHeight();
+     const mainHeaderHeight = $mainHeader.outerHeight();
+ 
+    
+     const totalHeight = rowHeight + downHeaderHeight ;
+    //  $mainHeader.css('height', totalHeight);
+    //  $('body').css('padding-top', totalHeight);
+     if (window.innerWidth > 990) {
+      
+         $(window).scroll(function() {
+         const currentScroll = $(this).scrollTop();
+             if (currentScroll > 100) {
+                 if (currentScroll > lastScrollTop && isHeaderVisible) {
+                     $mainHeader.addClass('header-hidden');
+                     $downHeader.addClass('header-up-lg');
+                    //  $header.height(downHeaderHeight);
+                     isHeaderVisible = false;
+                     
+                 }
+                
+             } else   {
+                 $mainHeader.removeClass('header-hidden');
+                 $downHeader.removeClass('header-up-lg');
+                 isHeaderVisible = true;
+             }
+             
+             lastScrollTop = currentScroll;
+         });
+        
+     }else if( window,innerWidth <= 992){
+         $(window).scroll(function() {
+             const currentScroll = $(this).scrollTop();
+             if (currentScroll > 100) {
+                 if (currentScroll > lastScrollTop && isHeaderVisible) {
+                     $downHeader.addClass('header-hidden');
+                    //  $mainHeader.css('height', rowHeight);
+                    //  $('body').css('padding-top', rowHeight);
+                     isHeaderVisible = false;
+                 }
+                
+             } else {
+                 $downHeader.removeClass('header-hidden');
+                //  $mainHeader.css('height', totalHeight);
+                //  $('body').css('padding-top', totalHeight);
+ 
+                 isHeaderVisible = true;
+             }
+             
+             lastScrollTop = currentScroll;
+         });
+         
+         let resizeTimer;
+         
+     }
+    }
+    headerMoving();
+    $(window).resize(headerMoving);
+     
+ });
+
+
+     </script>
+</body>
+</html>

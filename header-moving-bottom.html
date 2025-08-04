@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/owl.carousel.min.css">
+    <link rel="stylesheet" href="./css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="./css/all.min.css">
+     <link rel="stylesheet" href="./header-moving-bottm.css">
+</head>
+<body>
+     <header>
+        <div class="advertise bg-info">
+            <div class="ad-text">
+                <a href="#">
+                    <span class="word">خرید</span>
+                    <span class="word">اول</span>
+                    <span class="word">ارسال</span>
+                    <span class="word">رایگان</span>
+                    <span class="word">کد:</span>
+                    <span class="word code">Winter</span>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid header-container p-0">
+            <div class="row header-back">
+                <div class="row col-xl-11 header-top align-items-center py-3">
+                    <div class=" col-4 bar-menu justify-content-center align-items-center">
+                        <i class="fa-solid fa-bars fa-xxl"></i>
+                       </div>
+                    <div class="col-lg-2 col-4 brand-header">
+                        <img src="./images/brand-img.png" alt="">
+                    </div>
+                    <div class="col-lg-5 web-search">
+                        <div class="search-input position-relative">
+                            <input type="text" placeholder='جستجو در ماهوت...'>
+                            <img src="./images/magnifi.png" alt="">
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-4 user-basket d-flex">
+                        <div class="user d-flex align-items-end">
+                            <div class="d-flex user-btn">
+                                <div class="user-txt ms-1">
+                                    <span class="font-gray">کاربری</span>
+                                    <span class="fw-bold">ورود / ثبت نام</span>
+                                </div>
+                                <div class="user-img">
+                                    <img src="./images/user.png" alt="">
+                                </div>
+                            </div>
+                      
+                        </div>
+                        <div class="basket d-flex align-items-end me-md-4 me-1 position-relative">
+                            <div class="cart-header d-flex">
+                                <div class="basket-txt  ms-1">
+                                    <span class="font-gray">سبد خرید</span>
+                                    <span class="fw-bold">خالی است</span>
+                                </div>
+                                <div class="basket-img">
+                                    <img src="./images/basket.png" alt="">
+                                    <span class="cart-num">0</span>
+                                </div> 
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+              <div class=" header-down container-fluid p-0">
+                <div class="row col-xl-11">
+                  <div class="navs ">
+                    <div class="nav-item equip" >
+                        <div class="equip-header">
+                            <a href="#">
+                                <span> تجهیزات پخت و پز (حرارتی)</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="nav-item earth">
+                        <div class="earth-header">
+                            <a href="#">
+                                <span>تجهیزات سرمایشی  </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="nav-item air position-relative">
+                        <div class="air-header">
+                          <a href="#">
+                            <span>تجهیزات آماده سازی غذا</span>
+                           </a>
+                        </div>
+                   
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات نگهداری و سرو غذا </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span> تجهیزات شست و شو و نظافت </span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#">
+                            <span>لوازم جانبی و ایمنی</span>
+                        </a>
+                    </div>
+                    
+                 
+                </div>
+               
+                
+            </div>
+        </div>
+      
+    </header>
+    <main>
+        <div style="height: 900px; background-color: rgb(218, 218, 224);">hello</div>
+      
+       
+    </main>
+    
+
+
+     <script src="./js/jquery.min.js"></script>
+     <script>
+        $(document).ready(function() {
+    const headerMoving = () => {
+ 
+      const $header = $('header');
+      const $headerContainer = $('.header-container');
+      const $mainHeader = $('.header-back');
+      const $downHeader = $('.header-down');
+      const $advertise = $('.advertise');
+      const $resSearch = $('.res-search');
+      
+      
+      const resSearchHeight = $resSearch.outerHeight() || 0;
+      const downHeaderHeight = $downHeader.outerHeight() || 0;
+      const mainHeaderHeight = $mainHeader.outerHeight() || 0;
+      const adHeaderHeight = $advertise.outerHeight() || 0;
+  
+     
+      let lastScrollTop = 0;
+      let isHeaderVisible = true;
+      
+      
+      $mainHeader.removeClass('lg-header-up');
+      $downHeader.removeClass('header-hidden');
+      $resSearch.removeClass('header-hidden');
+      
+      
+      if (window.innerWidth > 992) {
+        console.log("Desktop mode activated");
+        
+        const headerHeight = mainHeaderHeight + downHeaderHeight;
+        const totalHeight = headerHeight + adHeaderHeight;
+        
+       
+        $headerContainer.css('height', headerHeight);
+        $('body').css('padding-top', totalHeight);
+        
+        // Scroll handler for desktop
+        $(window).off('scroll.headerDesktop').on('scroll.headerDesktop', function() {
+          const currentScroll = $(this).scrollTop();
+          
+       
+          if (currentScroll > 50) {
+           
+            if (currentScroll > lastScrollTop && isHeaderVisible) {
+              $mainHeader.addClass('lg-header-up');
+              $downHeader.addClass('header-hidden');
+              $headerContainer.css('height', mainHeaderHeight);
+              isHeaderVisible = false;
+              console.log("Desktop: Hiding header-down");
+            } 
+            
+            else if (currentScroll < lastScrollTop && !isHeaderVisible) {
+              $mainHeader.removeClass('lg-header-up');
+              $downHeader.removeClass('header-hidden');
+              $headerContainer.css('height', headerHeight);
+              isHeaderVisible = true;
+              console.log("Desktop: Showing header-down");
+            }
+          } else {
+            
+            $mainHeader.removeClass('lg-header-up');
+            $downHeader.removeClass('header-hidden');
+            $headerContainer.css('height', headerHeight);
+            isHeaderVisible = true;
+          }
+          
+          lastScrollTop = currentScroll;
+        });
+      } 
+      
+      else {
+        console.log("Mobile mode activated");
+        
+        const headerHeight = mainHeaderHeight + resSearchHeight;
+        const totalHeight = headerHeight + adHeaderHeight;
+        
+       
+        $headerContainer.css('height', headerHeight);
+        $('body').css('padding-top', totalHeight);
+        
+       
+        $(window).off('scroll.headerMobile').on('scroll.headerMobile', function() {
+          const currentScroll = $(this).scrollTop();
+          
+          if (currentScroll > 50) {
+            
+            if (currentScroll > lastScrollTop && isHeaderVisible) {
+              $mainHeader.addClass('lg-header-up');
+              $resSearch.addClass('header-hidden');
+              $headerContainer.css('height', mainHeaderHeight);
+              isHeaderVisible = false;
+              console.log("Mobile: Hiding res-search");
+            } 
+            
+            else if (currentScroll < lastScrollTop && !isHeaderVisible) {
+              $mainHeader.removeClass('lg-header-up');
+              $resSearch.removeClass('header-hidden');
+              $headerContainer.css('height', headerHeight);
+              isHeaderVisible = true;
+              console.log("Mobile: Showing res-search");
+            }
+          } else {
+            
+            $mainHeader.removeClass('lg-header-up');
+            $resSearch.removeClass('header-hidden');
+            $headerContainer.css('height', headerHeight);
+            isHeaderVisible = true;
+          }
+          
+          lastScrollTop = currentScroll;
+        });
+      }
+    };
+  
+    // Initialize on document ready
+    headerMoving();
+    
+    // Reinitialize on window resize with debounce
+    let resizeTimer;
+    $(window).on('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        console.log("Window resized - reinitializing header behavior");
+        headerMoving();
+      }, 250);
+    });
+  });
+
+     </script>
+</body>
+</html>
